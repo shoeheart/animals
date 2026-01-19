@@ -40,7 +40,7 @@ gem "devise", "~> 4.9"
 gem "pundit", "~> 2.3"
 
 # Audit trail & soft deletes
-gem "paper_trail", "~> 15.1"
+# gem "paper_trail", "~> 15.1"  # TODO: Re-enable when Rails 8 compatible version is released
 gem "discard", "~> 1.3"
 
 # Type checking

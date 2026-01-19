@@ -1,0 +1,2 @@
+<%= turbo_stream.replace dom_id(@animal), partial: "animal", locals: { animal: @animal } %>
+<%= turbo_stream.update "flash", partial: "shared/flash" %>

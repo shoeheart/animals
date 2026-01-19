@@ -1,0 +1,42 @@
+<div class="max-w-2xl mx-auto">
+  <%= link_to "← Back to #{@animal.name}", animal_path(@animal), class: "text-gray-600 hover:text-gray-800 mb-4 inline-block" %>
+
+  <div class="bg-white rounded-lg shadow p-6">
+    <h1 class="text-2xl font-bold text-gray-900 mb-2">Adopt <%= @animal.name %></h1>
+    <p class="text-gray-600 mb-6"><%= @animal.species.name %> &middot; <%= @animal.age %> years old</p>
+
+    <%= form_with model: @adoption, url: animal_adoption_path(@animal), class: "space-y-6" do |f| %>
+      <% if @adoption.errors.any? %>
+        <div class="bg-red-50 border border-red-200 rounded-lg p-4">
+          <h3 class="text-red-800 font-medium">Please fix the following errors:</h3>
+          <ul class="mt-2 text-red-700 text-sm list-disc list-inside">
+            <% @adoption.errors.full_messages.each do |message| %>
+              <li><%= message %></li>
+            <% end %>
+          </ul>
+        </div>
+      <% end %>
+
+      <div>
+        <%= f.label :person_id, "Select Adopter", class: "block text-sm font-medium text-gray-700 mb-1" %>
+        <% if @people.any? %>
+          <%= f.collection_select :person_id, @people, :id, :name,
+              { prompt: "Choose a person" },
+              { class: "w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500" } %>
+          <p class="mt-1 text-sm text-gray-500">Only people who can still adopt are shown (max <%= Person::MAX_ADOPTIONS %> animals per person)</p>
+        <% else %>
+          <p class="text-yellow-700 bg-yellow-50 p-3 rounded-lg">No people available to adopt. Everyone has reached the maximum number of adoptions.</p>
+        <% end %>
+      </div>
+
+      <div class="flex gap-3">
+        <% if @people.any? %>
+          <%= f.submit "Complete Adoption",
+              class: "bg-green-600 hover:bg-green-700 text-white px-6 py-2 rounded-lg font-medium transition-colors cursor-pointer" %>
+        <% end %>
+        <%= link_to "Cancel", animal_path(@animal),
+            class: "bg-gray-100 hover:bg-gray-200 text-gray-800 px-6 py-2 rounded-lg font-medium transition-colors" %>
+      </div>
+    <% end %>
+  </div>
+</div>

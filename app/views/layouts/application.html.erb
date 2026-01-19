@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Things - Animal Shelter</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+    <%= stylesheet_link_tag "tailwind", "data-turbo-track": "reload" %>
+    <%= stylesheet_link_tag "application", "data-turbo-track": "reload" %>
+    <%= javascript_importmap_tags %>
+  </head>
+
+  <body class="bg-gray-100 min-h-screen">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-sm">
+      <div class="max-w-7xl mx-auto px-4">
+        <div class="flex justify-between h-16">
+          <div class="flex">
+            <!-- Logo -->
+            <%= link_to root_path, class: "flex items-center" do %>
+              <span class="text-xl font-bold text-blue-600">Things</span>
+              <span class="ml-2 text-sm text-gray-500">Animal Shelter</span>
+            <% end %>
+
+            <!-- Main Nav -->
+            <div class="hidden sm:ml-8 sm:flex sm:space-x-4">
+              <%= link_to "Dashboard", root_path,
+                  class: "inline-flex items-center px-3 py-2 text-sm font-medium #{request.path == '/' ? 'text-blue-600' : 'text-gray-600 hover:text-gray-900'}" %>
+              <%= link_to "Animals", animals_path,
+                  class: "inline-flex items-center px-3 py-2 text-sm font-medium #{request.path.start_with?('/animals') ? 'text-blue-600' : 'text-gray-600 hover:text-gray-900'}" %>
+              <%= link_to "People", people_path,
+                  class: "inline-flex items-center px-3 py-2 text-sm font-medium #{request.path.start_with?('/people') ? 'text-blue-600' : 'text-gray-600 hover:text-gray-900'}" %>
+            </div>
+          </div>
+
+          <!-- Right side -->
+          <div class="flex items-center space-x-4">
+            <% if Rails.env.development? %>
+              <%= link_to "Sidekiq", "/sidekiq", target: "_blank", class: "text-sm text-gray-500 hover:text-gray-700" %>
+            <% end %>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mobile menu -->
+      <div class="sm:hidden border-t border-gray-200">
+        <div class="px-2 pt-2 pb-3 space-y-1">
+          <%= link_to "Dashboard", root_path,
+              class: "block px-3 py-2 text-base font-medium #{request.path == '/' ? 'text-blue-600 bg-blue-50' : 'text-gray-600 hover:bg-gray-50'} rounded-md" %>
+          <%= link_to "Animals", animals_path,
+              class: "block px-3 py-2 text-base font-medium #{request.path.start_with?('/animals') ? 'text-blue-600 bg-blue-50' : 'text-gray-600 hover:bg-gray-50'} rounded-md" %>
+          <%= link_to "People", people_path,
+              class: "block px-3 py-2 text-base font-medium #{request.path.start_with?('/people') ? 'text-blue-600 bg-blue-50' : 'text-gray-600 hover:bg-gray-50'} rounded-md" %>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Flash Messages -->
+    <div id="flash" class="max-w-7xl mx-auto px-4 mt-4">
+      <%= render "shared/flash" %>
+    </div>
+
+    <!-- Main Content -->
+    <main class="py-8 px-4">
+      <%= yield %>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-gray-200 mt-auto">
+      <div class="max-w-7xl mx-auto px-4 py-4">
+        <p class="text-center text-sm text-gray-500">
+          Things v2 - Built with Rails <%= Rails.version %> + Hotwire
+        </p>
+      </div>
+    </footer>
+  </body>
+</html>

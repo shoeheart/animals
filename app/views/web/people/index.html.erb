@@ -1,0 +1,37 @@
+<div class="max-w-7xl mx-auto">
+  <div class="flex justify-between items-center mb-6">
+    <h1 class="text-3xl font-bold text-gray-900">People</h1>
+    <%= link_to "Add Person", new_person_path, class: "bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg font-medium transition-colors" %>
+  </div>
+
+  <!-- Filters -->
+  <div class="bg-white rounded-lg shadow p-4 mb-6">
+    <%= form_with url: people_path, method: :get, class: "flex gap-4 items-end", data: { turbo_frame: "people" } do %>
+      <div class="flex items-center gap-2">
+        <%= check_box_tag :has_adoptions, "true", params[:has_adoptions] == "true",
+            class: "rounded border-gray-300 text-blue-600 focus:ring-blue-500" %>
+        <%= label_tag :has_adoptions, "Only show people with adoptions", class: "text-sm text-gray-700" %>
+      </div>
+      <div>
+        <%= submit_tag "Filter", class: "bg-gray-100 hover:bg-gray-200 text-gray-800 px-4 py-2 rounded-lg font-medium transition-colors cursor-pointer" %>
+        <%= link_to "Clear", people_path, class: "text-gray-600 hover:text-gray-800 px-4 py-2" %>
+      </div>
+    <% end %>
+  </div>
+
+  <!-- People List -->
+  <%= turbo_frame_tag "people" do %>
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4" id="people">
+      <% @people.each do |person| %>
+        <%= render "person", person: person %>
+      <% end %>
+    </div>
+
+    <% if @people.empty? %>
+      <div class="text-center py-12 bg-white rounded-lg shadow">
+        <p class="text-gray-500 text-lg">No people found.</p>
+        <%= link_to "Add the first person", new_person_path, class: "text-blue-600 hover:text-blue-800" %>
+      </div>
+    <% end %>
+  <% end %>
+</div>

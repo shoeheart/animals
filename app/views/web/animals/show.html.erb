@@ -1,0 +1,77 @@
+<div class="max-w-4xl mx-auto">
+  <%= link_to "← Back to Animals", animals_path, class: "text-gray-600 hover:text-gray-800 mb-4 inline-block" %>
+
+  <%= turbo_frame_tag dom_id(@animal) do %>
+    <div class="bg-white rounded-lg shadow overflow-hidden">
+      <div class="p-6">
+        <div class="flex justify-between items-start">
+          <div>
+            <h1 class="text-3xl font-bold text-gray-900"><%= @animal.name %></h1>
+            <p class="text-lg text-gray-600 mt-1"><%= @animal.species.name %></p>
+          </div>
+          <span class="px-3 py-1 text-sm font-medium rounded-full <%= @animal.adopted? ? 'bg-green-100 text-green-800' : 'bg-yellow-100 text-yellow-800' %>">
+            <%= @animal.status %>
+          </span>
+        </div>
+
+        <div class="mt-6 grid grid-cols-2 gap-4">
+          <div>
+            <h3 class="text-sm font-medium text-gray-500">Age</h3>
+            <p class="mt-1 text-lg text-gray-900"><%= @animal.age %> years (<%= @animal.age_category %>)</p>
+          </div>
+          <div>
+            <h3 class="text-sm font-medium text-gray-500">Arrival Date</h3>
+            <p class="mt-1 text-lg text-gray-900"><%= @animal.created_at.strftime("%B %d, %Y") %></p>
+          </div>
+        </div>
+
+        <% if @animal.adopted? && @animal.adopter %>
+          <div class="mt-6 p-4 bg-green-50 rounded-lg">
+            <h3 class="text-sm font-medium text-green-800">Adopted by</h3>
+            <p class="mt-1">
+              <%= link_to @animal.adopter.name, person_path(@animal.adopter), class: "text-green-700 hover:text-green-900 font-medium" %>
+              <span class="text-green-600 text-sm">
+                on <%= @animal.animal_adoption.adopted_at.strftime("%B %d, %Y") %>
+              </span>
+            </p>
+          </div>
+        <% end %>
+
+        <!-- Toys Section -->
+        <div class="mt-6">
+          <h3 class="text-lg font-medium text-gray-900 mb-3">Toys (<%= @toys.count %>)</h3>
+          <% if @toys.any? %>
+            <div class="flex flex-wrap gap-2">
+              <% @toys.each do |toy| %>
+                <span class="px-3 py-1 bg-gray-100 text-gray-700 rounded-full text-sm">
+                  <%= toy.name %> (<%= toy.toy_type.name %>)
+                </span>
+              <% end %>
+            </div>
+          <% else %>
+            <p class="text-gray-500">No toys yet</p>
+          <% end %>
+        </div>
+
+        <!-- Actions -->
+        <div class="mt-8 flex gap-3">
+          <%= link_to "Edit", edit_animal_path(@animal), class: "bg-gray-100 hover:bg-gray-200 text-gray-800 px-4 py-2 rounded-lg font-medium transition-colors" %>
+
+          <% if @animal.available? %>
+            <%= link_to "Adopt", new_animal_adoption_path(@animal), class: "bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-lg font-medium transition-colors" %>
+          <% else %>
+            <%= button_to "Cancel Adoption", animal_adoption_path(@animal),
+                method: :delete,
+                class: "bg-red-100 hover:bg-red-200 text-red-800 px-4 py-2 rounded-lg font-medium transition-colors",
+                data: { turbo_confirm: "Are you sure you want to cancel this adoption?" } %>
+          <% end %>
+
+          <%= button_to "Remove", animal_path(@animal),
+              method: :delete,
+              class: "bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded-lg font-medium transition-colors",
+              data: { turbo_confirm: "Are you sure you want to remove #{@animal.name}?" } %>
+        </div>
+      </div>
+    </div>
+  <% end %>
+</div>

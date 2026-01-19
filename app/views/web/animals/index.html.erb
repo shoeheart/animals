@@ -1,0 +1,45 @@
+<div class="max-w-7xl mx-auto">
+  <div class="flex justify-between items-center mb-6">
+    <h1 class="text-3xl font-bold text-gray-900">Animals</h1>
+    <%= link_to "Add Animal", new_animal_path, class: "bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg font-medium transition-colors" %>
+  </div>
+
+  <!-- Filters -->
+  <div class="bg-white rounded-lg shadow p-4 mb-6">
+    <%= form_with url: animals_path, method: :get, class: "flex flex-wrap gap-4 items-end", data: { turbo_frame: "animals" } do |f| %>
+      <div>
+        <label class="block text-sm font-medium text-gray-700 mb-1">Species</label>
+        <%= select_tag :species_id,
+            options_from_collection_for_select(Species.alphabetical, :id, :name, params[:species_id]),
+            include_blank: "All Species",
+            class: "rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500" %>
+      </div>
+      <div>
+        <label class="block text-sm font-medium text-gray-700 mb-1">Status</label>
+        <%= select_tag :status,
+            options_for_select([["All", ""], ["Available", "available"], ["Adopted", "adopted"]], params[:status]),
+            class: "rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500" %>
+      </div>
+      <div>
+        <%= submit_tag "Filter", class: "bg-gray-100 hover:bg-gray-200 text-gray-800 px-4 py-2 rounded-lg font-medium transition-colors cursor-pointer" %>
+        <%= link_to "Clear", animals_path, class: "text-gray-600 hover:text-gray-800 px-4 py-2" %>
+      </div>
+    <% end %>
+  </div>
+
+  <!-- Animals List -->
+  <%= turbo_frame_tag "animals" do %>
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4" id="animals">
+      <% @animals.each do |animal| %>
+        <%= render "animal", animal: animal %>
+      <% end %>
+    </div>
+
+    <% if @animals.empty? %>
+      <div class="text-center py-12 bg-white rounded-lg shadow">
+        <p class="text-gray-500 text-lg">No animals found.</p>
+        <%= link_to "Add the first animal", new_animal_path, class: "text-blue-600 hover:text-blue-800" %>
+      </div>
+    <% end %>
+  <% end %>
+</div>

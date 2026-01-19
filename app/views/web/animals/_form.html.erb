@@ -1,0 +1,42 @@
+<%= form_with model: animal, url: animal.persisted? ? animal_path(animal) : animals_path, class: "space-y-6" do |f| %>
+  <% if animal.errors.any? %>
+    <div class="bg-red-50 border border-red-200 rounded-lg p-4">
+      <h3 class="text-red-800 font-medium">Please fix the following errors:</h3>
+      <ul class="mt-2 text-red-700 text-sm list-disc list-inside">
+        <% animal.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div>
+    <%= f.label :name, class: "block text-sm font-medium text-gray-700 mb-1" %>
+    <%= f.text_field :name,
+        class: "w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500",
+        placeholder: "Enter animal name" %>
+  </div>
+
+  <div>
+    <%= f.label :species_id, "Species", class: "block text-sm font-medium text-gray-700 mb-1" %>
+    <%= f.collection_select :species_id, @species, :id, :name,
+        { prompt: "Select a species" },
+        { class: "w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500" } %>
+  </div>
+
+  <div>
+    <%= f.label :age, class: "block text-sm font-medium text-gray-700 mb-1" %>
+    <%= f.number_field :age,
+        min: 0,
+        max: 30,
+        class: "w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500",
+        placeholder: "Enter age in years" %>
+  </div>
+
+  <div class="flex gap-3">
+    <%= f.submit animal.persisted? ? "Update Animal" : "Create Animal",
+        class: "bg-blue-600 hover:bg-blue-700 text-white px-6 py-2 rounded-lg font-medium transition-colors cursor-pointer" %>
+    <%= link_to "Cancel", animal.persisted? ? animal_path(animal) : animals_path,
+        class: "bg-gray-100 hover:bg-gray-200 text-gray-800 px-6 py-2 rounded-lg font-medium transition-colors" %>
+  </div>
+<% end %>

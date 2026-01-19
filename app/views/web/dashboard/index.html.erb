@@ -1,0 +1,102 @@
+<div class="max-w-7xl mx-auto">
+  <h1 class="text-3xl font-bold text-gray-900 mb-8">Animal Shelter Dashboard</h1>
+
+  <!-- Stats Cards -->
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+    <div class="bg-white rounded-lg shadow p-6">
+      <h3 class="text-sm font-medium text-gray-500">Total Animals</h3>
+      <p class="text-3xl font-bold text-gray-900"><%= @total_animals %></p>
+    </div>
+
+    <div class="bg-white rounded-lg shadow p-6">
+      <h3 class="text-sm font-medium text-gray-500">At Shelter</h3>
+      <p class="text-3xl font-bold text-green-600"><%= @at_shelter %></p>
+      <p class="text-sm text-gray-500">Available for adoption</p>
+    </div>
+
+    <div class="bg-white rounded-lg shadow p-6">
+      <h3 class="text-sm font-medium text-gray-500">Adopted</h3>
+      <p class="text-3xl font-bold text-blue-600"><%= @adopted %></p>
+      <p class="text-sm text-gray-500">Found their forever home</p>
+    </div>
+  </div>
+
+  <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+    <!-- Recent Adoptions -->
+    <div class="bg-white rounded-lg shadow">
+      <div class="px-6 py-4 border-b border-gray-200">
+        <h2 class="text-lg font-semibold text-gray-900">Recent Adoptions</h2>
+      </div>
+      <div class="divide-y divide-gray-200">
+        <% if @recent_adoptions.any? %>
+          <% @recent_adoptions.each do |adoption| %>
+            <div class="px-6 py-4">
+              <div class="flex justify-between items-center">
+                <div>
+                  <p class="font-medium text-gray-900"><%= adoption.animal.name %></p>
+                  <p class="text-sm text-gray-500">
+                    <%= adoption.animal.species.name %> &middot; Adopted by <%= adoption.person.name %>
+                  </p>
+                </div>
+                <span class="text-sm text-gray-400">
+                  <%= time_ago_in_words(adoption.adopted_at) %> ago
+                </span>
+              </div>
+            </div>
+          <% end %>
+        <% else %>
+          <div class="px-6 py-4">
+            <p class="text-gray-500">No recent adoptions</p>
+          </div>
+        <% end %>
+      </div>
+    </div>
+
+    <!-- Animals at Shelter -->
+    <div class="bg-white rounded-lg shadow">
+      <div class="px-6 py-4 border-b border-gray-200">
+        <h2 class="text-lg font-semibold text-gray-900">Recent Arrivals</h2>
+      </div>
+      <div class="divide-y divide-gray-200">
+        <% if @recent_animals.any? %>
+          <% @recent_animals.each do |animal| %>
+            <div class="px-6 py-4">
+              <div class="flex justify-between items-center">
+                <div>
+                  <p class="font-medium text-gray-900"><%= animal.name %></p>
+                  <p class="text-sm text-gray-500">
+                    <%= animal.species.name %> &middot; <%= animal.age %> years old
+                  </p>
+                </div>
+                <span class="px-2 py-1 text-xs font-medium rounded-full <%= animal.adopted? ? 'bg-green-100 text-green-800' : 'bg-yellow-100 text-yellow-800' %>">
+                  <%= animal.status %>
+                </span>
+              </div>
+            </div>
+          <% end %>
+        <% else %>
+          <div class="px-6 py-4">
+            <p class="text-gray-500">No animals yet</p>
+          </div>
+        <% end %>
+      </div>
+    </div>
+  </div>
+
+  <!-- Species Breakdown -->
+  <div class="mt-6 bg-white rounded-lg shadow">
+    <div class="px-6 py-4 border-b border-gray-200">
+      <h2 class="text-lg font-semibold text-gray-900">Animals by Species</h2>
+    </div>
+    <div class="p-6">
+      <div class="grid grid-cols-2 md:grid-cols-5 gap-4">
+        <% Species.includes(:animals).each do |species| %>
+          <div class="text-center">
+            <p class="text-2xl font-bold text-gray-900"><%= species.animals.count %></p>
+            <p class="text-sm text-gray-500"><%= species.name.pluralize %></p>
+          </div>
+        <% end %>
+      </div>
+    </div>
+  </div>
+</div>

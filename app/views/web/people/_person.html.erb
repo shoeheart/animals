@@ -1,0 +1,39 @@
+<%= turbo_frame_tag dom_id(person) do %>
+  <div class="bg-white rounded-lg shadow p-4 hover:shadow-md transition-shadow">
+    <div class="flex justify-between items-start">
+      <div>
+        <%= link_to person_path(person), class: "hover:text-blue-600" do %>
+          <h3 class="text-lg font-semibold text-gray-900"><%= person.name %></h3>
+        <% end %>
+        <p class="text-sm text-gray-500"><%= person.email %></p>
+      </div>
+      <% if person.can_adopt? %>
+        <span class="px-2 py-1 text-xs font-medium rounded-full bg-green-100 text-green-800">
+          Can adopt <%= person.remaining_adoptions %> more
+        </span>
+      <% else %>
+        <span class="px-2 py-1 text-xs font-medium rounded-full bg-gray-100 text-gray-600">
+          Max adoptions reached
+        </span>
+      <% end %>
+    </div>
+
+    <% if person.animals.any? %>
+      <div class="mt-3">
+        <p class="text-sm text-gray-600 mb-2">Adopted animals:</p>
+        <div class="flex flex-wrap gap-1">
+          <% person.animals.each do |animal| %>
+            <%= link_to animal_path(animal), class: "px-2 py-1 bg-blue-50 text-blue-700 rounded text-sm hover:bg-blue-100" do %>
+              <%= animal.name %> (<%= animal.species.name %>)
+            <% end %>
+          <% end %>
+        </div>
+      </div>
+    <% end %>
+
+    <div class="mt-3 flex gap-2">
+      <%= link_to "View", person_path(person), class: "text-sm text-blue-600 hover:text-blue-800" %>
+      <%= link_to "Edit", edit_person_path(person), class: "text-sm text-gray-600 hover:text-gray-800" %>
+    </div>
+  </div>
+<% end %>

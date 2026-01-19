@@ -1,0 +1,67 @@
+<div class="max-w-4xl mx-auto">
+  <%= link_to "← Back to People", people_path, class: "text-gray-600 hover:text-gray-800 mb-4 inline-block" %>
+
+  <%= turbo_frame_tag dom_id(@person) do %>
+    <div class="bg-white rounded-lg shadow overflow-hidden">
+      <div class="p-6">
+        <div class="flex justify-between items-start">
+          <div>
+            <h1 class="text-3xl font-bold text-gray-900"><%= @person.name %></h1>
+            <p class="text-lg text-gray-600 mt-1"><%= @person.email %></p>
+          </div>
+          <% if @person.can_adopt? %>
+            <span class="px-3 py-1 text-sm font-medium rounded-full bg-green-100 text-green-800">
+              Can adopt <%= @person.remaining_adoptions %> more
+            </span>
+          <% else %>
+            <span class="px-3 py-1 text-sm font-medium rounded-full bg-gray-100 text-gray-600">
+              Max adoptions reached
+            </span>
+          <% end %>
+        </div>
+
+        <div class="mt-6 grid grid-cols-2 gap-4">
+          <div>
+            <h3 class="text-sm font-medium text-gray-500">Animals Adopted</h3>
+            <p class="mt-1 text-lg text-gray-900"><%= @person.adoption_count %> / <%= Person::MAX_ADOPTIONS %></p>
+          </div>
+          <div>
+            <h3 class="text-sm font-medium text-gray-500">Member Since</h3>
+            <p class="mt-1 text-lg text-gray-900"><%= @person.created_at.strftime("%B %d, %Y") %></p>
+          </div>
+        </div>
+
+        <!-- Adopted Animals Section -->
+        <div class="mt-6">
+          <h3 class="text-lg font-medium text-gray-900 mb-3">Adopted Animals (<%= @animals.count %>)</h3>
+          <% if @animals.any? %>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <% @animals.each do |animal| %>
+                <%= link_to animal_path(animal), class: "block p-4 bg-gray-50 rounded-lg hover:bg-gray-100 transition-colors" do %>
+                  <div class="flex justify-between items-center">
+                    <div>
+                      <p class="font-medium text-gray-900"><%= animal.name %></p>
+                      <p class="text-sm text-gray-500"><%= animal.species.name %> &middot; <%= animal.age %> years old</p>
+                    </div>
+                    <span class="text-gray-400">→</span>
+                  </div>
+                <% end %>
+              <% end %>
+            </div>
+          <% else %>
+            <p class="text-gray-500">No animals adopted yet</p>
+          <% end %>
+        </div>
+
+        <!-- Actions -->
+        <div class="mt-8 flex gap-3">
+          <%= link_to "Edit", edit_person_path(@person), class: "bg-gray-100 hover:bg-gray-200 text-gray-800 px-4 py-2 rounded-lg font-medium transition-colors" %>
+          <%= button_to "Remove", person_path(@person),
+              method: :delete,
+              class: "bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded-lg font-medium transition-colors",
+              data: { turbo_confirm: "Are you sure you want to remove #{@person.name}? Their adoptions will be cancelled." } %>
+        </div>
+      </div>
+    </div>
+  <% end %>
+</div>

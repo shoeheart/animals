@@ -1,0 +1,23 @@
+<%= turbo_frame_tag dom_id(animal) do %>
+  <div class="bg-white rounded-lg shadow p-4 hover:shadow-md transition-shadow" id="<%= dom_id(animal) %>">
+    <div class="flex justify-between items-start">
+      <div>
+        <h3 class="text-lg font-semibold text-gray-900"><%= animal.name %></h3>
+        <p class="text-sm text-gray-600"><%= animal.species.name %></p>
+      </div>
+      <span class="px-2 py-1 text-xs font-medium rounded-full <%= animal.adopted? ? 'bg-green-100 text-green-800' : 'bg-yellow-100 text-yellow-800' %>">
+        <%= animal.status %>
+      </span>
+    </div>
+
+    <div class="mt-2 text-sm text-gray-500">
+      <p><%= animal.age %> years old &middot; <%= animal.age_category %></p>
+      <% if animal.adopted? && animal.adopter %>
+        <p class="text-green-600">Adopted by <%= animal.adopter.name %></p>
+      <% end %>
+      <% if animal.toys.any? %>
+        <p class="text-gray-400"><%= animal.toys.count %> toy(s)</p>
+      <% end %>
+    </div>
+  </div>
+<% end %>
