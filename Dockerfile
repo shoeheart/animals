@@ -1,4 +1,4 @@
-FROM ruby:3.3.0-alpine
+FROM ruby:3.3.6-alpine
 
 # Install dependencies
 RUN apk add --no-cache \
@@ -19,19 +19,16 @@ WORKDIR /app
 # Install bundler
 RUN gem install bundler:2.5.3
 
-# Copy Gemfile and install gems
-COPY Gemfile Gemfile.lock ./
+# Copy Gemfile and install gems (lock file optional with *)
+COPY Gemfile Gemfile.lock* ./
 RUN bundle install
 
-# Copy package.json and install node packages
-COPY package.json yarn.lock ./
+# Copy package.json and install node packages (lock file optional with *)
+COPY package.json yarn.lock* ./
 RUN yarn install
 
 # Copy application code
 COPY . .
-
-# Precompile assets (will be skipped in development)
-# RUN RAILS_ENV=production bundle exec rails assets:precompile
 
 # Expose port 3000
 EXPOSE 3000

@@ -43,18 +43,10 @@ echo ""
 echo -e "${YELLOW}Waiting for PostgreSQL to be ready...${NC}"
 sleep 5
 
-# Install Rails if not already present
-if [ ! -f "config/application.rb" ]; then
-    echo ""
-    echo -e "${YELLOW}Installing Rails application...${NC}"
-    docker-compose run --rm web rails new . --force --database=postgresql --skip-bundle --skip-git --api --skip-test
-    
-    # Copy our custom Gemfile back
-    echo -e "${YELLOW}Restoring custom Gemfile...${NC}"
-    git checkout Gemfile
-    
-    docker-compose run --rm web bundle install
-fi
+# Skip rails new - we'll build the structure with Claude Code instead
+echo ""
+echo -e "${GREEN}✓ Dockerfile and configuration preserved${NC}"
+echo -e "${YELLOW}Note: Use Claude Code to generate Rails structure${NC}"
 
 # Create databases
 echo ""
